@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAS Ganjil Seni Budaya Kelas IV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#172033}
+.container{max-width:950px;margin:25px auto;padding:0 15px}
+.header{background:#102a43;border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;justify-content:center;gap:25px;padding:18px 25px;border-bottom:4px solid #d4af37}
+.logo-img{width:72px;height:72px;object-fit:contain;flex-shrink:0}
+.header-title{text-align:center;flex:1;color:white}
+.header-title h1{margin:0;font-size:22px;letter-spacing:.5px}
+.header-title h2{margin:6px 0;font-size:18px;font-weight:bold}
+.header-title p{margin:0;font-size:14px;color:#e8edf3}
+.card{background:white;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.welcome{text-align:center}.welcome h2{margin-top:0;color:#102a43}#welcomeName{color:#1769aa}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.info-box{background:#f3f6fa;border:1px solid #e1e7ee;border-radius:12px;padding:15px;text-align:center}
+.info-box strong{display:block;font-size:24px;color:#102a43}.info-box span{font-size:13px;color:#666}
+.status-jadwal{background:#e8f1fb;border:1px solid #bcd6f0;border-radius:10px;padding:12px 15px;margin:15px 0;font-size:14px;line-height:1.5;text-align:center}
+.form-group{margin-bottom:17px}.form-group label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd5df;border-radius:9px;font-size:15px;font-family:inherit}
+input[readonly],select:disabled{background:#f1f3f5;color:#333}
+.btn{border:none;padding:13px 25px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-primary{background:#102a43;color:white}.btn-primary:hover{background:#0b2033}
+.btn-success{background:#18794e;color:white}.btn-success:hover{background:#12613e}
+.btn:disabled{background:#9aa5b1;cursor:not-allowed}
+.progress-area{margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:bold;color:#102a43;background:#f3f6fa;border:1px solid #d6dfe8;border-radius:9px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.timer.kritis{color:#c0392b;border-color:#e6b0aa;background:#fdedec}
+.progress-info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.progress-bar{width:100%;height:9px;background:#dce3ea;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#102a43;transition:.3s}
+.bacaan{background:#fdf8e8;border:1px solid #ecdca3;border-radius:12px;padding:18px;margin-bottom:17px;line-height:1.7}
+.bacaan p{margin:0 0 12px}.bacaan p:last-child{margin-bottom:0}
+.question{background:#f8fafc;border:1px solid #e0e6ed;border-radius:12px;padding:18px;margin-bottom:17px}
+.question-title{font-weight:bold;margin-bottom:13px;line-height:1.7}
+.gambar-soal{text-align:center;margin:12px 0}
+.gambar-soal img{max-width:100%;height:auto}
+.petunjuk{font-size:14px;color:#555;margin:0 0 12px}
+.option{display:block;padding:9px 10px;margin:5px 0;border-radius:7px;cursor:pointer;line-height:1.5}
+.option:hover{background:#edf2f7}.option input{width:auto;margin-right:8px}
+.result-box{text-align:center}.score{font-size:55px;font-weight:bold;color:#102a43;margin:10px 0}
+.result-detail{background:#f4f7fa;border-radius:12px;padding:18px;margin-top:20px}.result-detail p{margin:8px 0}
+.review-item{border:1px solid #dce3ea;border-radius:10px;padding:15px;margin-bottom:12px}
+.correct{color:#18794e;font-weight:bold}.wrong{color:#c0392b;font-weight:bold}
+.gagal{background:#fdedec;border:1px solid #e6b0aa;color:#922b21;border-radius:10px;padding:14px;margin-top:18px;line-height:1.5;display:none}
+.page{display:none}.page.active{display:block}
+@media(max-width:650px){
+.container{margin-top:10px}.brand{gap:8px;padding:15px 10px}.logo-img{width:55px;height:55px}
+.header-title h1{font-size:15px}.header-title h2{font-size:13px}.header-title p{font-size:10px}
+.info-grid{grid-template-columns:1fr}.card{padding:18px}
+}
+#securityWarning{
+  display:none;position:fixed;left:50%;top:18px;transform:translateX(-50%);
+  z-index:99998;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;
+  border-radius:12px;padding:13px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18);
+  width:min(92%,520px);text-align:center;font-weight:bold;line-height:1.4;
+}
+</style>
+</head>
+<body>
+
+<div id="securityWarning">⚠️ Jangan keluar dari halaman ujian. Jika keluar, ujian akan dijeda sampai dibuka guru.</div>
+
+<div class="container">
+
+<div class="header">
+<div class="brand">
+<img src="logo-lamongan.png" class="logo-img" alt="Logo Lamongan">
+<div class="header-title">
+<h1>SUMATIF AKHIR SEMESTER GANJIL</h1>
+<h2>SDN 1 SENDANGREJO</h2>
+<p>TAHUN PELAJARAN 2026/2027 • SENI BUDAYA</p>
+</div>
+<img src="logo-sekolah.png" class="logo-img" alt="Logo SDN 1 Sendangrejo">
+</div>
+</div>
+
+<!-- HALAMAN MULAI -->
+<div id="startPage" class="page active">
+<div class="card welcome">
+<h2>Selamat Datang, <span id="welcomeName">Peserta Didik!</span></h2>
+<p>Silakan pilih nomor absen untuk melanjutkan ujian.</p>
+</div>
+<div class="card">
+<div class="info-grid">
+<div class="info-box"><strong>20</strong><span>Pilihan Ganda</span></div>
+<div class="info-box"><strong>5</strong><span>PG Kompleks</span></div>
+<div class="info-box"><strong>5</strong><span>Uraian</span></div>
+</div>
+
+<div class="status-jadwal">Waktu pengerjaan: <b>90 menit</b>. Timer mulai berjalan saat kamu menekan MULAI UJIAN.</div>
+
+<div class="form-group">
+<label for="absen">No. Absen</label>
+<select id="absen" onchange="pilihAbsen()">
+<option value="">-- Pilih No. Absen --</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option><option value="6">6</option>
+<option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="nama">Nama Lengkap</label>
+<input type="text" id="nama" readonly placeholder="Nama akan muncul otomatis">
+</div>
+
+<div class="form-group">
+<label for="kelas">Kelas / Fase</label>
+<select id="kelas" disabled><option value="IV / B">IV / B</option></select>
+</div>
+
+<div class="form-group">
+<label for="mapel">Mata Pelajaran</label>
+<select id="mapel" disabled><option value="Seni Budaya">Seni Budaya</option></select>
+</div>
+
+<div style="text-align:center;margin-top:25px;">
+<button id="btnMulai" class="btn btn-primary" onclick="mulaiUjian()">MULAI UJIAN</button>
+</div>
+</div>
+</div>
+
+<!-- HALAMAN UJIAN -->
+<div id="examPage" class="page">
+<div class="card">
+<div class="progress-area">
+<div class="progress-top">
+<span style="font-size:14px;color:#555">Sisa waktu</span>
+<div class="timer" id="timer">01:30:00</div>
+</div>
+<div class="progress-info">
+<span id="progressText">0 / 30 soal terjawab</span><span>Progress</span>
+</div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+
+<form id="examForm" onsubmit="return false">
+
+<h2>A. Soal Pilihan Ganda</h2>
+<p class="petunjuk">Pilihlah satu jawaban yang paling benar dengan memberi tanda silang (X) pada huruf A, B, C, atau D!</p>
+
+<div class="question"><div class="question-title">
+1. Ibu membeli kursi ukir dan keranjang anyaman yang memiliki bentuk indah sekaligus dapat digunakan. Karya seni rupa yang diterapkan pada benda-benda tersebut disebut ....
+</div>
+<label class="option"><input type="radio" name="q1" value="A">A. Seni rupa murni</label>
+<label class="option"><input type="radio" name="q1" value="B">B. Seni rupa terapan</label>
+<label class="option"><input type="radio" name="q1" value="C">C. Seni rupa abstrak</label>
+<label class="option"><input type="radio" name="q1" value="D">D. Seni rupa dekoratif</label>
+</div>
+
+<div class="question"><div class="question-title">
+2. Indonesia memiliki berbagai karya seni rupa terapan daerah, seperti batik, gerabah, dan anyaman. Berikut ini yang bukan termasuk karya seni rupa terapan adalah ....
+</div>
+<label class="option"><input type="radio" name="q2" value="A">A. Kain batik</label>
+<label class="option"><input type="radio" name="q2" value="B">B. Gerabah</label>
+<label class="option"><input type="radio" name="q2" value="C">C. Lukisan pemandangan</label>
+<label class="option"><input type="radio" name="q2" value="D">D. Keranjang anyaman</label>
+</div>
+
+<div class="question"><div class="question-title">
+3. Perhatikan gambar karya berikut! Karya tersebut termasuk jenis ....
+</div>
+<div class="gambar-soal">
+<img src="seni-soal3.png" alt="Gambar karya seni rupa (soal 3)">
+</div>
+<label class="option"><input type="radio" name="q3" value="A">A. Dua dimensi</label>
+<label class="option"><input type="radio" name="q3" value="B">B. Tiga dimensi</label>
+<label class="option"><input type="radio" name="q3" value="C">C. Seni ukir</label>
+<label class="option"><input type="radio" name="q3" value="D">D. Seni grafis</label>
+</div>
+
+<div class="question"><div class="question-title">
+4. Ayah memasang lukisan pemandangan di ruang tamu agar terlihat lebih indah. Fungsi karya seni yang hanya mengutamakan keindahan saja disebut fungsi ....
+</div>
+<label class="option"><input type="radio" name="q4" value="A">A. Praktis</label>
+<label class="option"><input type="radio" name="q4" value="B">B. Ekonomis</label>
+<label class="option"><input type="radio" name="q4" value="C">C. Estetis</label>
+<label class="option"><input type="radio" name="q4" value="D">D. Sosial</label>
+</div>
+
+<div class="question"><div class="question-title">
+5. Perhatikan gambar karya berikut! Fungsi karya tersebut adalah ....
+</div>
+<div class="gambar-soal">
+<img src="seni-soal5.png" alt="Gambar karya seni rupa (soal 5)">
+</div>
+<label class="option"><input type="radio" name="q5" value="A">A. Pakai</label>
+<label class="option"><input type="radio" name="q5" value="B">B. Estetis</label>
+<label class="option"><input type="radio" name="q5" value="C">C. Ekonomis</label>
+<label class="option"><input type="radio" name="q5" value="D">D. Sosial</label>
+</div>
+
+<div class="question"><div class="question-title">
+6. Sebelum membuat gambar pemandangan, Rina menggambar rancangan sederhana menggunakan pensil. Rancangan awal sebuah gambar disebut ....
+</div>
+<label class="option"><input type="radio" name="q6" value="A">A. Kolase</label>
+<label class="option"><input type="radio" name="q6" value="B">B. Ilustrasi</label>
+<label class="option"><input type="radio" name="q6" value="C">C. Sketsa</label>
+<label class="option"><input type="radio" name="q6" value="D">D. Mozaik</label>
+</div>
+
+<div class="question"><div class="question-title">
+7. Sebelum mewarnai gambar rumah, Beni membuat sketsa terlebih dahulu. Tujuan utama membuat sketsa adalah ....
+</div>
+<label class="option"><input type="radio" name="q7" value="A">A. Membuat rancangan awal gambar</label>
+<label class="option"><input type="radio" name="q7" value="B">B. Memberikan warna pada gambar</label>
+<label class="option"><input type="radio" name="q7" value="C">C. Menghias gambar dengan motif</label>
+<label class="option"><input type="radio" name="q7" value="D">D. Membuat gambar menjadi timbul</label>
+</div>
+
+<div class="question"><div class="question-title">
+8. Pak Rudi membuat gambar rancangan rumah sebelum memulai pembangunan. Jenis sketsa yang dibuat Pak Rudi disebut sketsa ....
+</div>
+<label class="option"><input type="radio" name="q8" value="A">A. Lanskap</label>
+<label class="option"><input type="radio" name="q8" value="B">B. Industri</label>
+<label class="option"><input type="radio" name="q8" value="C">C. Mode</label>
+<label class="option"><input type="radio" name="q8" value="D">D. Arsitektur</label>
+</div>
+
+<div class="question"><div class="question-title">
+9. Perhatikan gambar rumah berikut! Unsur seni rupa yang paling menonjol pada gambar tersebut adalah ....
+</div>
+<div class="gambar-soal">
+<img src="seni-soal9.png" alt="Gambar rumah (soal 9)">
+</div>
+<label class="option"><input type="radio" name="q9" value="A">A. Warna</label>
+<label class="option"><input type="radio" name="q9" value="B">B. Tekstur</label>
+<label class="option"><input type="radio" name="q9" value="C">C. Garis</label>
+<label class="option"><input type="radio" name="q9" value="D">D. Ruang</label>
+</div>
+
+<div class="question"><div class="question-title">
+10. Rina ingin membuat kerajinan dari bahan lunak. Berikut ini yang bukan termasuk bahan lunak alami adalah ....
+</div>
+<label class="option"><input type="radio" name="q10" value="A">A. Tanah liat</label>
+<label class="option"><input type="radio" name="q10" value="B">B. Kulit</label>
+<label class="option"><input type="radio" name="q10" value="C">C. Plastisin</label>
+<label class="option"><input type="radio" name="q10" value="D">D. Getah</label>
+</div>
+
+<div class="question"><div class="question-title">
+11. Saat melukis, Dika mencampurkan cat dengan air sebelum mengoleskannya pada kertas. Teknik pewarnaan yang menggunakan air sebagai pelarut disebut ....
+</div>
+<label class="option"><input type="radio" name="q11" value="A">A. Pewarnaan kering</label>
+<label class="option"><input type="radio" name="q11" value="B">B. Pewarnaan basah</label>
+<label class="option"><input type="radio" name="q11" value="C">C. Pewarnaan campur</label>
+<label class="option"><input type="radio" name="q11" value="D">D. Teknik mencetak</label>
+</div>
+
+<div class="question"><div class="question-title">
+12. Murid kelas 4 diminta menggambar pemandangan pada media dua dimensi. Berikut ini yang tidak sesuai untuk media menggambar dua dimensi adalah ....
+</div>
+<label class="option"><input type="radio" name="q12" value="A">A. Kertas</label>
+<label class="option"><input type="radio" name="q12" value="B">B. Kanvas</label>
+<label class="option"><input type="radio" name="q12" value="C">C. Kain</label>
+<label class="option"><input type="radio" name="q12" value="D">D. Batu</label>
+</div>
+
+<div class="question"><div class="question-title">
+13. Saat belajar mencampur warna, guru menjelaskan bahwa ada tiga warna dasar yang tidak berasal dari campuran warna lain dan disebut warna primer. Ketiga warna primer tersebut adalah ....
+</div>
+<label class="option"><input type="radio" name="q13" value="A">A. Merah, biru, dan kuning</label>
+<label class="option"><input type="radio" name="q13" value="B">B. Hijau, ungu, dan jingga</label>
+<label class="option"><input type="radio" name="q13" value="C">C. Merah, hijau, dan ungu</label>
+<label class="option"><input type="radio" name="q13" value="D">D. Kuning, hijau, dan biru</label>
+</div>
+
+<div class="question"><div class="question-title">
+14. Perhatikan gambar berikut! Unsur seni rupa yang ditunjukkan pada gambar tersebut adalah ....
+</div>
+<div class="gambar-soal">
+<img src="seni-soal14.png" alt="Gambar unsur seni rupa (soal 14)">
+</div>
+<label class="option"><input type="radio" name="q14" value="A">A. Bentuk</label>
+<label class="option"><input type="radio" name="q14" value="B">B. Warna</label>
+<label class="option"><input type="radio" name="q14" value="C">C. Tekstur</label>
+<label class="option"><input type="radio" name="q14" value="D">D. Garis</label>
+</div>
+
+<div class="question"><div class="question-title">
+15. Perhatikan susunan bentuk berikut! Susunan tersebut termasuk jenis keseimbangan ....
+</div>
+<div class="gambar-soal">
+<img src="seni-soal15.png" alt="Gambar susunan bentuk (soal 15)">
+</div>
+<label class="option"><input type="radio" name="q15" value="A">A. Asimetris</label>
+<label class="option"><input type="radio" name="q15" value="B">B. Simetris</label>
+<label class="option"><input type="radio" name="q15" value="C">C. Bebas</label>
+<label class="option"><input type="radio" name="q15" value="D">D. Tidak beraturan</label>
+</div>
+
+<div class="question"><div class="question-title">
+16. Penggunaan warna dalam karya seni rupa bertujuan untuk ....
+</div>
+<label class="option"><input type="radio" name="q16" value="A">A. Membuat gambar menjadi lebih berat</label>
+<label class="option"><input type="radio" name="q16" value="B">B. Memperindah dan memperjelas objek gambar</label>
+<label class="option"><input type="radio" name="q16" value="C">C. Mengubah gambar menjadi tiga dimensi</label>
+<label class="option"><input type="radio" name="q16" value="D">D. Membuat permukaan gambar menjadi kasar</label>
+</div>
+
+<div class="question"><div class="question-title">
+17. Perhatikan gambar berikut! Ciri karya seni rupa tiga dimensi yang ditunjukkan gambar tersebut adalah ....
+</div>
+<div class="gambar-soal">
+<img src="seni-soal17.png" alt="Gambar karya tiga dimensi (soal 17)">
+</div>
+<label class="option"><input type="radio" name="q17" value="A">A. Hanya memiliki panjang dan lebar</label>
+<label class="option"><input type="radio" name="q17" value="B">B. Dapat dilihat dari depan saja</label>
+<label class="option"><input type="radio" name="q17" value="C">C. Memiliki volume dan menempati ruang</label>
+<label class="option"><input type="radio" name="q17" value="D">D. Hanya dibuat di atas kertas</label>
+</div>
+
+<div class="question"><div class="question-title">
+18. Saat menggambar, Beni membuat goresan kecil sebagai bagian paling sederhana dari sebuah gambar. Unsur seni rupa yang paling kecil tersebut adalah ....
+</div>
+<label class="option"><input type="radio" name="q18" value="A">A. Garis</label>
+<label class="option"><input type="radio" name="q18" value="B">B. Bidang</label>
+<label class="option"><input type="radio" name="q18" value="C">C. Bentuk</label>
+<label class="option"><input type="radio" name="q18" value="D">D. Titik</label>
+</div>
+
+<div class="question"><div class="question-title">
+19. Saat mewarnai gambar matahari, Rani menggunakan warna merah dan kuning. Jika kedua warna tersebut dicampurkan, akan menghasilkan warna ....
+</div>
+<label class="option"><input type="radio" name="q19" value="A">A. Hijau</label>
+<label class="option"><input type="radio" name="q19" value="B">B. Jingga</label>
+<label class="option"><input type="radio" name="q19" value="C">C. Ungu</label>
+<label class="option"><input type="radio" name="q19" value="D">D. Biru</label>
+</div>
+
+<div class="question"><div class="question-title">
+20. Edo membuat gambar menggunakan pensil di atas kertas. Ia ingin membuat bagian tertentu terlihat lebih gelap dengan mengatur tebal dan tipisnya goresan pensil. Teknik tersebut berkaitan dengan unsur seni rupa berupa ....
+</div>
+<label class="option"><input type="radio" name="q20" value="A">A. Gelap terang</label>
+<label class="option"><input type="radio" name="q20" value="B">B. Tekstur</label>
+<label class="option"><input type="radio" name="q20" value="C">C. Ruang</label>
+<label class="option"><input type="radio" name="q20" value="D">D. Bentuk</label>
+</div>
+
+<h2>B. Soal Pilihan Ganda Kompleks</h2>
+<p class="petunjuk">Bacalah teks dengan cermat! Pilihlah SEMUA jawaban yang benar dengan memberi tanda centang (✓) pada huruf yang kamu pilih!</p>
+
+<div class="question"><div class="question-title">
+21. Perhatikan bacaan berikut!<br><br>
+Tas anyaman dibuat dari rotan atau bambu dan dapat digunakan untuk membawa barang. Lukisan pemandangan dipajang di dinding sebagai hiasan. Kursi ukir memiliki ukiran yang indah dan dapat digunakan untuk duduk.<br><br>
+Berdasarkan bacaan tersebut, pernyataan yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q21" value="A">A. Tas anyaman termasuk karya seni rupa terapan.</label>
+<label class="option"><input type="checkbox" name="q21" value="B">B. Lukisan pemandangan selalu memiliki fungsi praktis.</label>
+<label class="option"><input type="checkbox" name="q21" value="C">C. Kursi ukir memiliki nilai keindahan dan kegunaan.</label>
+<label class="option"><input type="checkbox" name="q21" value="D">D. Karya seni rupa terapan hanya dibuat untuk dinikmati keindahannya.</label>
+</div>
+
+<div class="question"><div class="question-title">
+22. Sebelum membuat poster kebersihan kelas, Sinta menggambar rancangan sederhana menggunakan pensil. Ia menentukan letak gambar tempat sampah, pohon, dan tulisan pada poster. Setelah selesai, Sinta melanjutkan gambarnya dengan memberikan warna.<br><br>
+Berdasarkan bacaan tersebut, pernyataan yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q22" value="A">A. Gambar awal yang dibuat Sinta disebut sketsa.</label>
+<label class="option"><input type="checkbox" name="q22" value="B">B. Sketsa berfungsi sebagai rancangan awal sebuah gambar.</label>
+<label class="option"><input type="checkbox" name="q22" value="C">C. Sketsa harus selalu dibuat menggunakan cat air.</label>
+<label class="option"><input type="checkbox" name="q22" value="D">D. Garis merupakan salah satu unsur utama dalam membuat sketsa.</label>
+</div>
+
+<div class="question"><div class="question-title">
+23. Saat pelajaran seni rupa, guru meminta murid membuat karya dari berbagai bahan. Ada murid yang menggunakan tanah liat untuk membuat gerabah dan ada yang menggunakan plastisin untuk membuat bentuk hewan. Beberapa murid juga menggunakan cat air untuk mewarnai hasil karyanya.<br><br>
+Pernyataan yang benar berdasarkan bacaan tersebut adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q23" value="A">A. Tanah liat termasuk bahan lunak alami.</label>
+<label class="option"><input type="checkbox" name="q23" value="B">B. Plastisin termasuk bahan lunak alami.</label>
+<label class="option"><input type="checkbox" name="q23" value="C">C. Cat air digunakan dalam teknik pewarnaan basah.</label>
+<label class="option"><input type="checkbox" name="q23" value="D">D. Pewarnaan kering selalu menggunakan air sebagai pelarut.</label>
+</div>
+
+<div class="question"><div class="question-title">
+24. Doni mengamati berbagai benda di sekitarnya. Ia melihat daun berwarna hijau, bunga berwarna merah, dan kaca yang permukaannya licin. Ia juga mencampurkan warna merah dan kuning saat membuat lukisan.<br><br>
+Berdasarkan bacaan tersebut, pernyataan yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q24" value="A">A. Merah, biru, dan kuning merupakan warna primer.</label>
+<label class="option"><input type="checkbox" name="q24" value="B">B. Campuran warna merah dan kuning menghasilkan warna jingga.</label>
+<label class="option"><input type="checkbox" name="q24" value="C">C. Sifat permukaan benda disebut tekstur.</label>
+<label class="option"><input type="checkbox" name="q24" value="D">D. Warna hijau termasuk salah satu warna primer.</label>
+</div>
+
+<div class="question"><div class="question-title">
+25. Dalam kegiatan membuat karya seni, murid kelas 4 membuat gambar kupu-kupu di atas kertas dan patung hewan dari tanah liat. Gambar kupu-kupu memiliki bentuk yang dapat dilihat pada permukaan kertas, sedangkan patung dapat dilihat dari berbagai arah.<br><br>
+Berdasarkan bacaan tersebut, pernyataan yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q25" value="A">A. Gambar kupu-kupu termasuk karya seni rupa dua dimensi.</label>
+<label class="option"><input type="checkbox" name="q25" value="B">B. Patung hewan termasuk karya seni rupa tiga dimensi.</label>
+<label class="option"><input type="checkbox" name="q25" value="C">C. Karya seni rupa tiga dimensi memiliki volume dan menempati ruang.</label>
+<label class="option"><input type="checkbox" name="q25" value="D">D. Karya seni rupa dua dimensi memiliki panjang, lebar, dan volume.</label>
+</div>
+
+<h2>C. Uraian</h2>
+<p class="petunjuk">Jawablah pertanyaan berikut dengan singkat dan tepat!</p>
+
+<div class="question"><div class="question-title">
+26. Sebutkan kombinasi warna yang biasanya digunakan dalam sketsa!
+</div><textarea name="q26" rows="3"></textarea></div>
+
+<div class="question"><div class="question-title">
+27. Sebutkan unsur seni rupa yang menunjukkan sifat permukaan sebuah benda, seperti kasar, halus, atau mengkilap!
+</div><textarea name="q27" rows="3"></textarea></div>
+
+<div class="question"><div class="question-title">
+28. Sebutkan contoh alat yang digunakan untuk memotong dan membentuk bahan-bahan seni!
+</div><textarea name="q28" rows="3"></textarea></div>
+
+<div class="question"><div class="question-title">
+29. Efek gelap terang pada gambar terbentuk karena adanya bayangan. Sebutkan faktor yang menyebabkan terbentuknya bayangan tersebut!
+</div><textarea name="q29" rows="3"></textarea></div>
+
+<div class="question"><div class="question-title">
+30. Gambarkan sketsa pakaian impianmu! Jelaskan dengan kata-kata bentuk dan garis yang kamu gunakan. Gambar sketsa diserahkan kepada guru.
+</div><textarea name="q30" rows="5"></textarea></div>
+
+<div style="text-align:center;margin-top:30px;">
+<button type="button" class="btn btn-success" onclick="kumpulkanUjian()">KUMPULKAN JAWABAN</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div id="resultPage" class="page">
+<div class="card result-box">
+<h2>Ujian Selesai 🎉</h2>
+<p id="resultName"></p>
+<div class="score" id="finalScore">0</div>
+<p>Nilai Sementara (belum termasuk uraian nomor 30)</p>
+<div class="result-detail">
+<p><strong>Pilihan Ganda:</strong> <span id="pgBenar"></span> / 20 benar &nbsp;→&nbsp; <span id="nilaiPG"></span> / 20</p>
+<p><strong>PG Kompleks:</strong> <span id="pgkNilai"></span> / 10</p>
+<p><strong>Uraian (nomor 26–29):</strong> <span id="uraianNilai"></span> / 8</p>
+<p><strong>Uraian nomor 30:</strong> dinilai oleh guru</p>
+</div>
+<div class="gagal" id="pesanGagal">
+Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa koneksi internet, lalu tekan tombol di bawah untuk mengirim ulang.
+<br><br>
+<button class="btn btn-primary" onclick="kirimUlang()">KIRIM ULANG</button>
+</div>
+<br>
+<button class="btn btn-primary" onclick="kembaliKeAwal()">KEMBALI KE HALAMAN AWAL</button>
+</div>
+<div class="card"><h2>Jawaban Kamu</h2><div id="review"></div></div>
+</div>
+
+</div>
+
+<script>
+const ENDPOINT_NILAI="https://script.google.com/macros/s/AKfycbzdk-LqdWO9p0Bv_tO-VCVXsW3B3-bQg5zl0HvjthhVysq5IOH13BbDXiU62IoN95GtOw/exec";
+const PASSWORD_GURU="adjiii";
+const MAPEL="Seni Budaya";
+
+// Waktu pengerjaan: 90 menit
+const DURASI_MS=90*60*1000;
+const TOTAL_SOAL=30;
+
+// Skor maksimal sesuai pedoman: PG 20×1 + PGK 5×2 + uraian 5×2 = 40.
+// Nilai akhir = (skor ÷ 40) × 100.
+const SKOR_MAKS=40;
+
+const IDS_PG=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const IDS_PGK=[21,22,23,24,25];
+const IDS_URAIAN=[26,27,28,29,30];
+
+const siswa={
+"1":"Achmad Naufal Putra Yulianto",
+"2":"Aldo Syarul Ramdhan",
+"3":"Danish Raffa Faizan",
+"4":"Fabian Arrafif",
+"5":"Meli Anggraini",
+"6":"Muhammad Daffa Al Baihaqi",
+"7":"Nadhira Azkadina Putri",
+"8":"Nur Azizah",
+"9":"Raffasya Ali Alfarizqi",
+"10":"Assyfa Putri Zahrany"
+};
+
+const kunciPG={
+q1:"B",q2:"C",q3:"C",q4:"C",q5:"B",q6:"C",q7:"A",q8:"D",q9:"C",q10:"C",
+q11:"B",q12:"D",q13:"A",q14:"C",q15:"B",q16:"B",q17:"C",q18:"D",q19:"B",q20:"A"
+};
+
+// PG kompleks: jumlah kunci berbeda-beda per soal
+const kunciPGK={
+q21:["A","C"],
+q22:["A","B","D"],
+q23:["A","C"],
+q24:["A","B","C"],
+q25:["A","B","C"]
+};
+
+let absenAktif="";
+let ujianAktif=false;
+let ujianTerkunci=false;
+let sedangMengumpulkan=false;
+let deadline=0;
+let timerId=null;
+let dataKirim=null;
+
+/* ---------- penyimpanan lokal (aman bila diblokir) ---------- */
+function kunciLS(jenis,absen){return `sas_${jenis}_${absen}`}
+function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ambil(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function hapus(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- pilih absen ---------- */
+function pilihAbsen(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama");
+  const welcome=document.getElementById("welcomeName");
+  if(absen&&siswa[absen]){nama.value=siswa[absen];welcome.textContent=siswa[absen]}
+  else{nama.value="";welcome.textContent="Peserta Didik!"}
+}
+
+/* ---------- membaca & menyimpan jawaban ---------- */
+function getJawaban(i){
+  const form=document.getElementById("examForm");
+  if(IDS_PG.includes(i)){
+    const c=form.querySelector(`input[name="q${i}"]:checked`);
+    return c?c.value:"";
+  }
+  if(IDS_PGK.includes(i)){
+    return Array.from(form.querySelectorAll(`input[name="q${i}"]:checked`)).map(e=>e.value);
+  }
+  return form.querySelector(`textarea[name="q${i}"]`).value;
+}
+
+function sudahDijawab(i){
+  const j=getJawaban(i);
+  if(Array.isArray(j))return j.length>0;
+  return String(j).trim()!=="";
+}
+
+function updateProgress(){
+  let answered=0;
+  for(let i=1;i<=TOTAL_SOAL;i++)if(sudahDijawab(i))answered++;
+  document.getElementById("progressText").textContent=`${answered} / ${TOTAL_SOAL} soal terjawab`;
+  document.getElementById("progressFill").style.width=(answered/TOTAL_SOAL*100)+"%";
+}
+
+function simpanJawaban(){
+  if(!absenAktif)return;
+  const data={};
+  for(let i=1;i<=TOTAL_SOAL;i++)data[`q${i}`]=getJawaban(i);
+  simpan(kunciLS("jawab",absenAktif),JSON.stringify(data));
+}
+
+function pulihkanJawaban(absen){
+  const raw=ambil(kunciLS("jawab",absen));
+  if(!raw)return;
+  let data;
+  try{data=JSON.parse(raw)}catch(e){return}
+  const form=document.getElementById("examForm");
+  for(const i of IDS_PG){
+    if(data[`q${i}`]){
+      const el=form.querySelector(`input[name="q${i}"][value="${data[`q${i}`]}"]`);
+      if(el)el.checked=true;
+    }
+  }
+  for(const i of IDS_PGK){
+    if(Array.isArray(data[`q${i}`])){
+      data[`q${i}`].forEach(v=>{
+        const el=form.querySelector(`input[name="q${i}"][value="${v}"]`);
+        if(el)el.checked=true;
+      });
+    }
+  }
+  for(const i of IDS_URAIAN){
+    const ta=form.querySelector(`textarea[name="q${i}"]`);
+    if(ta&&typeof data[`q${i}`]==="string")ta.value=data[`q${i}`];
+  }
+}
+
+function bersihkanFormUjian(){
+  const form=document.getElementById("examForm");
+  form.reset();
+  form.querySelectorAll("textarea").forEach(t=>t.value="");
+  updateProgress();
+}
+
+function onJawabanBerubah(){
+  if(!ujianAktif)return;
+  updateProgress();
+  simpanJawaban();
+}
+
+/* ---------- mulai ujian ---------- */
+function mulaiUjian(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama").value;
+  if(!absen){alert("Silakan pilih No. Absen terlebih dahulu.");return}
+  if(!nama){alert("Nama belum muncul.");return}
+
+  absenAktif=absen;
+
+  // Timer mulai saat pertama kali menekan MULAI, lalu tersimpan
+  // sehingga refresh tidak mengulang waktu.
+  let mulai=Number(ambil(kunciLS("mulai",absen))||0);
+  if(!mulai){
+    mulai=Date.now();
+    simpan(kunciLS("mulai",absen),String(mulai));
+  }
+  deadline=mulai+DURASI_MS;
+
+  pulihkanJawaban(absen);
+
+  document.getElementById("startPage").classList.remove("active");
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.add("active");
+  ujianAktif=true;
+  sedangMengumpulkan=false;
+  updateProgress();
+  mulaiTimer();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function kembaliKeAwal(){
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("startPage").classList.add("active");
+  document.getElementById("absen").value="";
+  document.getElementById("nama").value="";
+  document.getElementById("welcomeName").textContent="Peserta Didik!";
+  bersihkanFormUjian();
+  dataKirim=null;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- timer ---------- */
+function formatWaktu(ms){
+  const s=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60), d=s%60;
+  return [h,m,d].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+function tick(){
+  const sisa=deadline-Date.now();
+  const el=document.getElementById("timer");
+  if(sisa<=0){
+    el.textContent="00:00:00";
+    clearInterval(timerId);
+    if(!sedangMengumpulkan)kumpulkanUjian(true);
+    return;
+  }
+  el.textContent=formatWaktu(sisa);
+  el.classList.toggle("kritis",sisa<=5*60*1000);
+}
+
+function mulaiTimer(){
+  if(timerId)clearInterval(timerId);
+  tick();
+  timerId=setInterval(tick,1000);
+}
+
+/* ---------- penilaian ---------- */
+function norm(t){return (t||"").toLowerCase().replace(/\s+/g," ").trim()}
+
+// PG kompleks (pedoman): semua benar tanpa salah = 2;
+// satu kesalahan (satu salah dipilih atau satu benar tidak dipilih) = 1; lainnya = 0.
+function skorPGK(jawab,kunci){
+  if(!Array.isArray(jawab)||jawab.length===0)return 0;
+  const salah=jawab.filter(x=>!kunci.includes(x)).length;
+  const kurang=kunci.filter(x=>!jawab.includes(x)).length;
+  const error=salah+kurang;
+  if(error===0)return 2;
+  if(error===1)return 1;
+  return 0;
+}
+
+// Uraian otomatis (nomor 26–29): semua poin kunci = 2; sebagian = 1; tidak ada = 0.
+function skorUraianOtomatis(no,teks){
+  const t=norm(teks);
+  if(!t)return 0;
+  if(no===26){
+    const cocok=["hitam","putih","abu"].filter(k=>t.includes(k)).length;
+    return cocok===3?2:(cocok>=1?1:0);
+  }
+  if(no===27)return /tekstur/.test(t)?2:0;
+  if(no===28){
+    const cocok=["gunting","pisau"].filter(k=>t.includes(k)).length;
+    return cocok===2?2:(cocok===1?1:0);
+  }
+  if(no===29)return /pencahayaan|cahaya/.test(t)?2:0;
+  return 0; // nomor 30 dinilai guru
+}
+
+function skorSoal(i,j){
+  if(IDS_PG.includes(i))return j===kunciPG[`q${i}`]?1:0;
+  if(IDS_PGK.includes(i))return skorPGK(j,kunciPGK[`q${i}`]);
+  return skorUraianOtomatis(i,j);
+}
+
+function hitungNilai(){
+  let pgBenar=0;
+  for(const i of IDS_PG){
+    if(getJawaban(i)===kunciPG[`q${i}`])pgBenar++;
+  }
+  const nilaiPG=IDS_PG.reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
+  const nilaiPGK=IDS_PGK.reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
+  const nilaiUraian=[26,27,28,29].reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
+  const total=nilaiPG+nilaiPGK+nilaiUraian;
+  return {
+    pgBenar,nilaiPG,nilaiPGK,nilaiUraian,
+    nilaiAkhir:Math.round(total/SKOR_MAKS*100)
+  };
+}
+
+async function kumpulkanUjian(otomatis=false){
+  if(sedangMengumpulkan)return;
+  if(!otomatis){
+    const yakin=confirm("Apakah kamu yakin ingin mengumpulkan jawaban? Setelah dikumpulkan, jawaban tidak dapat diubah.");
+    if(!yakin)return;
+  }
+  sedangMengumpulkan=true;
+  ujianAktif=false;
+  if(timerId)clearInterval(timerId);
+
+  const absen=absenAktif;
+  const nama=document.getElementById("nama").value;
+  const hasil=hitungNilai();
+
+  const jawabanObj={};
+  for(let i=1;i<=TOTAL_SOAL;i++){
+    const j=getJawaban(i);
+    jawabanObj[`soal_${i}`]=Array.isArray(j)?j.join(","):j;
+  }
+
+  dataKirim={
+    nama_siswa:nama,
+    no_absen:absen,
+    kelas_fase:"IV / B",
+    mata_pelajaran:MAPEL,
+    jenis_ujian:"Sumatif Akhir Semester Ganjil 2026/2027",
+    waktu_submit:new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}),
+    status:(otomatis?"Dikumpulkan otomatis (waktu habis)":"Dikumpulkan manual")+" | No. 30 belum dinilai",
+    nilai_akhir:hasil.nilaiAkhir,
+    nilai_pg:hasil.nilaiPG,
+    nilai_pgk:hasil.nilaiPGK,
+    nilai_uraian:hasil.nilaiUraian,
+    pilihan_ganda_benar:`${hasil.pgBenar}/20`,
+    pgk_benar_penuh:"",
+    jawaban:JSON.stringify(jawabanObj)
+  };
+
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("resultPage").classList.add("active");
+  document.getElementById("resultName").textContent=`${nama} • No. Absen ${absen}`;
+  document.getElementById("finalScore").textContent=hasil.nilaiAkhir;
+  document.getElementById("pgBenar").textContent=hasil.pgBenar;
+  document.getElementById("nilaiPG").textContent=hasil.nilaiPG;
+  document.getElementById("pgkNilai").textContent=hasil.nilaiPGK;
+  document.getElementById("uraianNilai").textContent=hasil.nilaiUraian;
+  buatReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  await kirimKeGuru();
+}
+
+async function kirimKeGuru(){
+  const absen=absenAktif;
+  try{
+    const res=await fetch(ENDPOINT_NILAI,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(dataKirim)
+    });
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const hasil=await res.json();
+    if(!hasil.ok)throw new Error("Server menolak data");
+    // Bersihkan sisa ujian di perangkat supaya bisa mengulang dari awal
+    hapus(kunciLS("mulai",absen));
+    hapus(kunciLS("jawab",absen));
+    document.getElementById("pesanGagal").style.display="none";
+  }catch(error){
+    console.log("Pengiriman gagal:",error);
+    sedangMengumpulkan=false;
+    document.getElementById("pesanGagal").style.display="block";
+  }
+}
+
+function kirimUlang(){
+  if(!dataKirim)return;
+  sedangMengumpulkan=true;
+  kirimKeGuru();
+}
+
+function buatReview(){
+  const review=document.getElementById("review");
+  review.innerHTML="";
+  for(let i=1;i<=TOTAL_SOAL;i++){
+    const j=getJawaban(i);
+    const div=document.createElement("div");
+    div.className="review-item";
+    const jawabanTeks=Array.isArray(j)?(j.length?j.join(", "):"Tidak dijawab"):(String(j).trim()?j:"Tidak dijawab");
+    if(IDS_PG.includes(i)){
+      const benar=j===kunciPG[`q${i}`];
+      div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${jawabanTeks}</strong></p>
+<p class="${benar?"correct":"wrong"}">${benar?"✓ Benar":"✗ Salah"} (nilai ${benar?1:0} / 1)</p>`;
+    }else if(i===30){
+      div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${jawabanTeks}</strong></p>
+<p>Nilai: dinilai oleh guru</p>`;
+    }else{
+      div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${jawabanTeks}</strong></p>
+<p>Nilai: ${skorSoal(i,j)} / 2</p>`;
+    }
+    review.appendChild(div);
+  }
+}
+
+/* ---------- mode ujian ketat ---------- */
+function tampilkanPeringatanKeamanan(){
+  const w=document.getElementById("securityWarning");
+  if(!w)return;
+  w.style.display="block";
+  clearTimeout(window.__warningTimer);
+  window.__warningTimer=setTimeout(()=>{w.style.display="none"},5000);
+}
+
+function kunciUjian(){
+  ujianTerkunci=true;
+  document.getElementById("securityOverlay").style.display="flex";
+  document.getElementById("examForm").querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=true});
+  document.body.style.overflow="hidden";
+}
+
+function bukaDenganPassword(){
+  const password=document.getElementById("guruPassword").value;
+  const error=document.getElementById("passwordError");
+  if(password!==PASSWORD_GURU){
+    error.style.display="block";
+    return;
+  }
+  ujianTerkunci=false;
+  document.getElementById("securityOverlay").style.display="none";
+  document.getElementById("guruPassword").value="";
+  error.style.display="none";
+  document.getElementById("examForm").querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=false});
+  document.body.style.overflow="";
+  updateProgress();
+}
+
+function deteksiKeluarHalaman(){
+  if(!ujianAktif||ujianTerkunci||sedangMengumpulkan)return;
+  if(document.visibilityState==="hidden"){
+    kunciUjian();
+  }else{
+    tampilkanPeringatanKeamanan();
+  }
+}
+
+document.addEventListener("visibilitychange",deteksiKeluarHalaman);
+
+document.addEventListener("contextmenu",e=>{if(ujianAktif)e.preventDefault()});
+["copy","cut","paste"].forEach(ev=>{
+  document.addEventListener(ev,e=>{if(ujianAktif)e.preventDefault()});
+});
+document.addEventListener("keydown",e=>{
+  if(!ujianAktif)return;
+  const key=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey||key==="f12")e.preventDefault();
+});
+
+window.addEventListener("beforeunload",e=>{
+  if(ujianAktif&&!ujianTerkunci&&!sedangMengumpulkan){
+    e.preventDefault();
+    e.returnValue="";
+  }
+});
+
+document.addEventListener("change",onJawabanBerubah);
+document.addEventListener("input",onJawabanBerubah);
+</script>
+
+<div id="securityOverlay" style="display:none;position:fixed;inset:0;background:rgba(16,42,67,.97);z-index:99999;color:#fff;align-items:center;justify-content:center;text-align:center;padding:25px;">
+  <div style="max-width:520px;background:#fff;color:#172033;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+    <div style="font-size:48px;margin-bottom:10px;">🔒</div>
+    <h2 style="margin:0 0 10px;color:#102a43;">UJIAN DIJEDA</h2>
+    <p style="line-height:1.6;margin:0 0 18px;">
+      Kamu keluar dari halaman ujian.
+      Minta izin Bu Guru, lalu masukkan password untuk melanjutkan.
+    </p>
+    <input id="guruPassword" type="password" placeholder="Masukkan password dari Bu Guru"
+      style="margin-bottom:10px;text-align:center;">
+    <button class="btn btn-primary" onclick="bukaDenganPassword()">LANJUTKAN UJIAN</button>
+    <p id="passwordError" style="display:none;color:#c0392b;font-weight:bold;margin:12px 0 0;">
+      Password salah.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
